@@ -79,7 +79,7 @@ body {
             rgba(35, 23, 40, 0.25),
             rgba(35, 23, 40, 0.15)
         ),
-        url("images/shared/select bg.png");
+        url("select bg.png");
 
     background-size: cover;
     background-position: center;
