@@ -63,7 +63,7 @@ const introScenes = [
     },
 
     {
-        image: "images/shared/empty vending machine.png",
+        image: "empty vending machine.png",
         shared: true,
         bottleChoice: true,
         speaker: "You",
