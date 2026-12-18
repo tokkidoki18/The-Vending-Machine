@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Vending Machine</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <!-- =========================
+             TITLE SCREEN
+        ========================== -->
+
+        <section id="title-screen" class="screen">
+
+            <img src="images/shared/cover.png"
+                 class="cover-image"
+                 alt="The Vending Machine">
+
+            <button id="start-button">
+                START STORY
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             CHARACTER SELECTION
+        ========================== -->
+
+        <section id="character-screen" class="screen hidden">
+
+            <h1>Choose Your Character</h1>
+
+            <p class="character-subtitle">
+                Who will you play?
+            </p>
+
+            <div class="character-options">
+
+                <!-- Girl character -->
+
+                <button class="character-card"
+                        onclick="selectCharacter('girl')">
+
+                    <img src="images/girl/intro/girl.png"
+                         alt="Girl">
+
+                    <span>GIRL</span>
+
+                </button>
+
+
+                <!-- Boy character -->
+
+                <button class="character-card"
+                        onclick="selectCharacter('boy')">
+
+                    <img src="images/boy/intro/boy.png"
+                         alt="Boy">
+
+                    <span>BOY</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Back to title screen -->
+
+            <button id="back-button">
+                &#8592; Back
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             STORY SCREEN
+        ========================== -->
+
+        <section id="story-screen" class="screen hidden">
+
+            <!-- Story illustration -->
+
+            <img id="scene-image"
+                 alt="Story scene">
+
+
+            <!-- Home button -->
+
+            <button id="home-button"
+                    onclick="returnHome()"
+                    aria-label="Return to title screen">
+
+                &#8962;
+
+            </button>
+
+
+            <!-- Dialogue box -->
+
+            <div class="dialogue-box">
+
+                <div id="speaker-name">
+                    You
+                </div>
+
+                <p id="dialogue-text"></p>
+
+
+                <!-- Dialogue navigation -->
+
+                <div class="dialogue-navigation">
+
+                    <button id="previous-button"
+                            onclick="previousScene()">
+
+                        &#9664; Back
+
+                    </button>
+
+                    <button id="next-button"
+                            onclick="nextScene()">
+
+                        Next &#9654;
+
+                    </button>
+
+                </div>
+
+                <div id="confirmation-hints" class="hidden">
+                    <span>Click Back to change your choice</span>
+                    <span>Click Next to find out</span>
+                </div>
+
+            </div>
+
+            <img id="scene-image" alt="Story scene">
+
+<!-- Interactive bottle selection -->
+
+<div id="bottle-selection" class="hidden">
+
+    <button class="bottle-option red-bottle"
+            onclick="selectBottle('red')"
+            aria-label="Instant Knowledge">
+
+        <img src="images/shared/red.png"
+             alt="Red lightbulb bottle">
+
+        <span class="bottle-tooltip">
+            Instant Knowledge
+        </span>
+
+    </button>
+
+    <button class="bottle-option blue-bottle"
+            onclick="selectBottle('blue')"
+            aria-label="Extra Time">
+
+        <img src="images/shared/blue.png"
+             alt="Blue clock bottle">
+
+        <span class="bottle-tooltip">
+            Extra Time
+        </span>
+
+    </button>
+
+    <button class="bottle-option green-bottle"
+            onclick="selectBottle('green')"
+            aria-label="Lucky Day">
+
+        <img src="images/shared/green.png"
+             alt="Green clover bottle">
+
+        <span class="bottle-tooltip">
+            Lucky Day
+        </span>
+
+    </button>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

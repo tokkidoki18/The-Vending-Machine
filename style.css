@@ -1,0 +1,586 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #30232d;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Start button */
+
+#start-button {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 15px 45px;
+    background-color: #f5d5aa;
+    color: #563629;
+
+    border: 3px solid #a87549;
+    border-radius: 40px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(12px, 1.5vw, 22px);
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(255, 194, 100, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+#start-button:hover {
+    background-color: #fff0ce;
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 0 35px rgba(255, 194, 100, 0.9);
+}
+
+#start-button:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+
+/* Character selection background */
+
+#character-screen {
+    background:
+        linear-gradient(
+            rgba(35, 23, 40, 0.25),
+            rgba(35, 23, 40, 0.15)
+        ),
+        url("images/shared/select bg.png");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+    color: #fff0d8;
+    padding-top: 3%;
+}
+
+/* Heading */
+
+#character-screen h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 4vw, 65px);
+    color: #ffe8c4;
+
+    text-shadow:
+        3px 3px 0 #563629,
+        0 0 20px rgba(255, 194, 100, 0.5);
+}
+
+.character-subtitle {
+    font-size: clamp(12px, 1.5vw, 22px);
+    margin-top: 5px;
+    text-shadow: 2px 2px 5px #30232e;
+}
+
+/* Character positioning */
+
+.character-options {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 65%;
+    height: 72%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5%;
+}
+
+/* Remove rectangular cards */
+
+.character-card {
+    position: relative;
+    width: 45%;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+/* Character images */
+
+.character-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,0.35));
+
+    transition: all 0.3s ease;
+}
+
+/* Golden hover effect */
+
+.character-card:hover img {
+    transform: translateY(-10px) scale(1.05);
+
+    filter:
+        drop-shadow(0 0 8px #ffe8a0)
+        drop-shadow(0 0 20px #ffc264);
+}
+
+.character-card:active {
+    transform: scale(0.97);
+}
+
+/* Girl and boy labels */
+
+.character-card span {
+    position: absolute;
+    bottom: -4%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 45%;
+    padding: 10px;
+
+    background: #f5d5aa;
+    color: #563629;
+
+    border: 3px solid #a87549;
+    border-radius: 30px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(12px, 1.4vw, 22px);
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transition: all 0.3s ease;
+}
+
+.character-card:hover span {
+    background: #fff0ce;
+    box-shadow: 0 0 20px #ffc264;
+}
+
+/* Back button */
+
+#back-button {
+    position: absolute;
+    bottom: 4%;
+    left: 3%;
+
+    padding: 10px 25px;
+    background: #f5d5aa;
+    color: #563629;
+
+    border: 2px solid #a87549;
+    border-radius: 25px;
+
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#back-button:hover {
+    background: #fff0ce;
+    box-shadow: 0 0 15px #ffc264;
+}
+
+/* Temporary story screen */
+
+#story-screen {
+    background-color: #30232e;
+    color: #fff0d8;
+    text-align: center;
+    padding-top: 10%;
+}
+
+/* Hide inactive screens */
+
+.hidden {
+    display: none;
+}
+
+/* Scene transition */
+
+.fade-in {
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   STORY SCREEN
+========================= */
+
+#story-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+
+/* Story illustration */
+
+#scene-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dialogue box */
+
+.dialogue-box {
+    position: absolute;
+    bottom: 4%;
+    left: 5%;
+    width: 90%;
+    box-sizing: border-box;
+
+    background: rgba(48, 32, 43, 0.92);
+    border: 2px solid #e8c59b;
+    border-radius: 20px;
+
+    padding: 20px 30px;
+    color: #fff4e5;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+/* Speaker name */
+
+#speaker-name {
+    color: #f5c77e;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Dialogue text */
+
+#dialogue-text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+    min-height: 55px;
+}
+
+/* Navigation */
+
+.dialogue-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.dialogue-navigation button {
+    background: #f5d3a5;
+    color: #50352f;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.dialogue-navigation button:hover {
+    background: #ffe8c7;
+}
+
+.dialogue-navigation button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Home button */
+
+#home-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 45px;
+    height: 45px;
+
+    background: rgba(48, 32, 43, 0.85);
+    color: #fff4e5;
+    border: 2px solid #e8c59b;
+    border-radius: 12px;
+
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* Keep inactive screens hidden */
+
+.screen.hidden {
+    display: none;
+}
+
+/* Compact dialogue box */
+
+.dialogue-box {
+    bottom: 3%;
+    padding: 10px 25px;
+    border-radius: 15px;
+}
+
+#speaker-name {
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+#dialogue-text {
+    font-size: 16px;
+    line-height: 1.4;
+    min-height: 0;
+    margin: 0;
+}
+
+.dialogue-navigation {
+    margin-top: 6px;
+}
+
+.dialogue-navigation button {
+    padding: 6px 20px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   BOTTLE SELECTION
+========================= */
+
+#bottle-selection {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#bottle-selection.hidden {
+    display: none;
+}
+
+/* Individual clickable bottles */
+
+.bottle-option {
+    position: absolute;
+    width: 5.8%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+
+    transition: transform 0.25s ease,
+                filter 0.25s ease;
+}
+
+.bottle-option img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================
+   BOTTLE POSITIONS
+========================= */
+
+/* Red Bottle — B4 */
+
+.red-bottle {
+    left: 61.4%;
+    top: 23.5%;
+    width: 6%;
+}
+
+/* Green Bottle — C2 */
+
+.green-bottle {
+    left: 45.8%;
+    top: 41.8%;
+    width: 5.6%;
+}
+
+/* Blue Bottle — E3 */
+
+.blue-bottle {
+    left: 53.8%;
+    top: 73%;
+    width: 5.4%;
+}
+
+/* =========================
+   HOVER ANIMATIONS
+========================= */
+
+.bottle-option:hover,
+.bottle-option:focus-visible {
+    transform: translate(-50%, -50%) scale(1.08);
+    z-index: 6;
+}
+
+.red-bottle:hover,
+.red-bottle:focus-visible {
+    filter: drop-shadow(0 0 15px #ff4938);
+}
+
+.blue-bottle:hover,
+.blue-bottle:focus-visible {
+    filter: drop-shadow(0 0 15px #459aff);
+}
+
+.green-bottle:hover,
+.green-bottle:focus-visible {
+    filter: drop-shadow(0 0 15px #9eff45);
+}
+
+/* =========================
+   BOTTLE ABILITY LABELS
+========================= */
+
+.bottle-tooltip {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(48, 32, 43, 0.95);
+    color: #fff4e5;
+
+    border: 1px solid #e8c59b;
+    border-radius: 8px;
+    padding: 8px 15px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s ease;
+    pointer-events: none;
+}
+
+.bottle-option:hover .bottle-tooltip,
+.bottle-option:focus-visible .bottle-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ending restart button */
+
+#next-button.restart-button {
+    background: linear-gradient(
+        135deg,
+        #ffe8b5,
+        #e9b96e
+    );
+
+    color: #563629;
+    border: 2px solid #a87549;
+    border-radius: 12px;
+
+    padding: 8px 25px;
+    font-weight: 700;
+
+    box-shadow: 0 0 12px rgba(255, 194, 100, 0.5);
+}
+
+#next-button.restart-button:hover {
+    background: #fff0ce;
+    box-shadow: 0 0 20px #ffc264;
+    transform: scale(1.05);
+}
+
+/* =========================
+   BOTTLE CONFIRMATION HINTS
+========================= */
+
+#confirmation-hints {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 25px;
+
+    color: #fff0d8;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(10px, 1.1vw, 16px);
+    font-weight: 500;
+
+    text-shadow:
+        1px 2px 4px #30232d,
+        0 0 10px #30232d;
+
+    pointer-events: none;
+}
+
+#confirmation-hints.hidden {
+    display: none;
+}
